@@ -3,7 +3,7 @@ import { Plus, Minus } from "lucide-react";
 import { FAQS } from "../../data";
 
 export function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section className="py-20 bg-card">

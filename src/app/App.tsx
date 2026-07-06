@@ -18,6 +18,7 @@ import { HostSection } from "./components/HostSection";
 import { Testimonials } from "./components/Testimonials";
 import { FAQ } from "./components/FAQ";
 import { Blog } from "./components/Blog";
+import { BlogPage } from "./components/BlogPage";
 import { Footer } from "./components/Footer";
 import { WhatsAppButton } from "./components/WhatsAppButton";
 import { RouteDetails } from "./components/RouteDetails";
@@ -91,6 +92,10 @@ export default function App() {
           }
         />
 
+        <Route
+          path="/blog"
+          element={<BlogPage />}
+        />
         <Route
           path="/blog/:id"
           element={<BlogDetails />}
