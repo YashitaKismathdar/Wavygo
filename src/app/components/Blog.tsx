@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Clock } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import {
   BLOG_POSTS,
   CATEGORY_COLORS,
@@ -11,6 +11,25 @@ export function Blog() {
 
   return (
     <section id="blog" className="py-20 bg-[#f7faf8]">
+      {/* Keyframes for card entrance animation */}
+      <style>{`
+        @keyframes blogCardIn {
+          from {
+            opacity: 0;
+            transform: translateY(32px) scale(0.97);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes btnPulse {
+          0% { box-shadow: 0 0 0 0 rgba(26, 92, 56, 0.4); }
+          70% { box-shadow: 0 0 0 10px rgba(26, 92, 56, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(26, 92, 56, 0); }
+        }
+      `}</style>
+
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -50,16 +69,21 @@ export function Blog() {
           </div>
         </div>
 
-        {/* Vertical Blog List */}
-        <div className="flex flex-col gap-6">
-          {BLOG_POSTS.map((post) => (
+        {/* Blog Grid — first 3 only */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {BLOG_POSTS.slice(0, 3).map((post, index) => (
             <div
               key={post.id}
               onClick={() => navigate(`/blog/${post.id}`)}
-              className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col md:flex-row"
+              className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col h-full"
+              style={{
+                opacity: 0,
+                animation: `blogCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards`,
+                animationDelay: `${index * 150}ms`,
+              }}
             >
               {/* Image */}
-              <div className="md:w-80 h-56 md:h-auto flex-shrink-0 overflow-hidden">
+              <div className="w-full aspect-video overflow-hidden">
                 <img
                   src={post.img}
                   alt={post.title}
@@ -68,7 +92,7 @@ export function Blog() {
               </div>
 
               {/* Content */}
-              <div className="p-6 flex flex-col justify-center flex-1">
+              <div className="p-6 flex flex-col flex-1">
                 <span
                   className="text-xs px-3 py-1 rounded-full w-fit mb-4"
                   style={{
@@ -86,14 +110,14 @@ export function Blog() {
                   style={{
                     fontFamily: "'Outfit', sans-serif",
                     fontWeight: 800,
-                    fontSize: "1.5rem",
+                    fontSize: "1.25rem",
                   }}
                 >
                   {post.title}
                 </h3>
 
                 <p
-                  className="text-gray-500 leading-relaxed mb-5"
+                  className="text-gray-500 leading-relaxed mb-5 line-clamp-3"
                   style={{
                     fontFamily: "'Inter', sans-serif",
                     fontSize: "0.95rem",
@@ -103,7 +127,7 @@ export function Blog() {
                 </p>
 
                 <div
-                  className="flex items-center gap-2 text-gray-400 text-sm"
+                  className="flex items-center gap-2 text-gray-400 text-sm mt-auto"
                   style={{
                     fontFamily: "'Inter', sans-serif",
                   }}
@@ -116,6 +140,23 @@ export function Blog() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* View All Stories CTA */}
+        <div className="flex justify-center mt-12">
+          <button
+            onClick={() => navigate("/blog")}
+            className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-full shadow-md hover:shadow-lg hover:scale-105 active:scale-95 hover:bg-primary/85 transition-all duration-300 ease-in-out"
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 600,
+              fontSize: "0.95rem",
+              animation: "btnPulse 2s ease-in-out infinite",
+            }}
+          >
+            View All Stories
+            <ArrowRight size={18} className="transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+          </button>
         </div>
       </div>
     </section>
